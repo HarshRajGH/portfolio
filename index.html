@@ -1,221 +1,410 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harsh Raj — Portfolio</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Raj — Web Developer &amp; MCA Student</title>
+<meta name="description" content="Portfolio of Harsh Raj, an MCA student at Lovely Professional University building responsive web applications and embedded systems.">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-<!-- BACKGROUND -->
-<canvas id="bg"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- HEADER -->
-<header class="header">
-    <div class="logo">Harsh Raj</div>
-    <nav class="nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#home" class="logo">Harsh <em>Raj</em></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
     </nav>
-    <button id="themeToggle" class="theme-btn">🌙</button>
+
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
 </header>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
 
 <!-- HERO -->
 <section id="home" class="hero">
-    <div class="hero-container">
+  <div class="wrap hero-grid">
 
-        <div class="hero-image">
-            <img id="profileImg" src="assets/images/profile.png">
-        </div>
+    <div class="hero-content">
+      <p class="eyebrow">MCA Student · Lovely Professional University</p>
+      <h1>Hi, I'm <em>Harsh Raj</em></h1>
+      <p class="hero-tagline">Web Developer &amp; Problem Solver</p>
+      <p class="hero-desc">
+        I build responsive, user-friendly web applications and the occasional
+        embedded system — with a steady focus on clean interfaces, practical
+        engineering, and code that holds up outside the classroom.
+      </p>
 
-        <div class="hero-content">
-            <h1 id="typingText">Hi, I'm <span>Harsh Raj</span></h1>
+      <ul class="hero-meta">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l9 6 9-6M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>
+          hjswl611@gmail.com
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 7543943628
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Mahua, Bihar — 844122, India
+        </li>
+      </ul>
 
-            <p class="tagline">MCA Student • Web Developer • Problem Solver</p>
-
-            <p class="description">
-                Passionate and detail-oriented MCA student from LPU, focused on creating modern,
-                responsive, and user-friendly web applications. Skilled in Web Development,
-                full-stack technologies, and embedded systems like Arduino.
-            </p>
-
-            <div class="hero-info">
-                <span>📧 hjswl611@gmail.com</span>
-                <span>📱 +91 7543943628</span>
-                <span>📍 Mahua, Bihar — 844122, India</span>
-            </div>
-
-            <div class="hero-buttons">
-                <button id="cvBtn" class="btn-primary">View CV</button>
-                <a href="https://www.linkedin.com/in/harshr06" target="_blank" class="btn-secondary">LinkedIn</a>
-                <a href="https://github.com/HarshRajGH" target="_blank" class="btn-secondary">GitHub</a>
-            </div>
-        </div>
-
+      <div class="hero-actions">
+        <a href="assets/files/Harsh_Raj_CV.pdf" target="_blank" class="btn btn-primary">View Résumé</a>
+        <a href="https://www.linkedin.com/in/harshr06" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/HarshRajGH" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      </div>
     </div>
+
+    <div class="hero-visual">
+      <div class="arch-ring" aria-hidden="true"></div>
+      <div class="arch-frame">
+        <span class="monogram">HR</span>
+      </div>
+      <div class="scroll-cue"><span class="dot"></span> Scroll to explore</div>
+    </div>
+
+  </div>
 </section>
 
+<div class="vine-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0,30 C150,60 300,0 450,30 C600,60 750,0 900,30 C1000,50 1100,10 1200,30" fill="none" stroke="#E6E2DA" stroke-width="1.5"/>
+  </svg>
+</div>
+
 <!-- ABOUT -->
-<section id="about" class="section">
-    <h2>About</h2>
-    <p>
-        A creative Web Developer with hands-on experience in Frontend development,
-        responsive design, MySQL, Node.js, and embedded IoT systems. Passionate about
-        UI/UX and building impactful digital solutions.
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <p class="about-lead reveal">
+      A creative web developer with hands-on experience across the stack —
+      from <em>pixel-level</em> frontend detail to the hardware that reads
+      the real world.
     </p>
+
+    <div class="about-body reveal">
+      <p>
+        I'm currently pursuing my MCA at Lovely Professional University, building
+        on a BCA from the same institution. Along the way I've picked up a
+        practical range of skills: responsive frontend development, relational
+        databases, server-side scripting with PHP and Node.js, and embedded
+        systems work with Arduino.
+      </p>
+      <p>
+        What ties it together is a preference for solving real problems over
+        chasing trends — whether that's a shopping cart that actually works
+        on a slow connection, or a fire-alarm system that texts you before
+        the smoke does.
+      </p>
+
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Applied Projects</div>
+        </div>
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div>
+          <div class="stat-num">7.81</div>
+          <div class="stat-label">MCA CGPA</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="section">
-    <h2>Skills</h2>
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Capabilities</p>
+      <h2>Skills &amp; Tools</h2>
+      <p>The languages, frameworks, and systems I reach for most — grouped by where they sit in a build.</p>
+    </div>
 
     <div class="skills-grid">
-        <div class="skill-card">
-            <h4>HTML & CSS</h4>
-            <div class="skill-bar"><span style="width:95%"></span></div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
         </div>
-        <div class="skill-card">
-            <h4>JavaScript</h4>
-            <div class="skill-bar"><span style="width:85%"></span></div>
+        <h3>Frontend</h3>
+        <div class="skill-tags">
+          <span>HTML5 &amp; CSS3</span>
+          <span>JavaScript (ES6+)</span>
+          <span>Bootstrap</span>
+          <span>Ionic</span>
         </div>
-        <div class="skill-card">
-            <h4>C / C++</h4>
-            <div class="skill-bar"><span style="width:80%"></span></div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
         </div>
-        <div class="skill-card">
-            <h4>Bootstrap</h4>
-            <div class="skill-bar"><span style="width:80%"></span></div>
+        <h3>Backend &amp; Data</h3>
+        <div class="skill-tags">
+          <span>Node.js</span>
+          <span>PHP</span>
+          <span>MySQL</span>
         </div>
-        <div class="skill-card">
-            <h4>Node.js</h4>
-            <div class="skill-bar"><span style="width:70%"></span></div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
         </div>
-        <div class="skill-card">
-            <h4>Ionic</h4>
-            <div class="skill-bar"><span style="width:70%"></span></div>
+        <h3>Systems &amp; Languages</h3>
+        <div class="skill-tags">
+          <span>C</span>
+          <span>C++</span>
+          <span>Arduino / Embedded C</span>
         </div>
-        <div class="skill-card">
-            <h4>PHP</h4>
-            <div class="skill-bar"><span style="width:75%"></span></div>
-        </div>
-        <div class="skill-card">
-            <h4>MySQL</h4>
-            <div class="skill-bar"><span style="width:85%"></span></div>
-        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications" class="section">
-    <h2>Certifications</h2>
+<div class="vine-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0,30 C150,0 300,60 450,30 C600,0 750,60 900,30 C1000,10 1100,50 1200,30" fill="none" stroke="#E6E2DA" stroke-width="1.5"/>
+  </svg>
+</div>
 
-    <div class="card-grid">
-        <div class="card">Web Development in Hindi — Great Learning</div>
-        <div class="card">Interfacing with Arduino — Coursera</div>
-        <div class="card">Software Engineering Certificate — Saylor Academy</div>
-        <div class="card">HTML, CSS & JavaScript — Coursera</div>
-        <div class="card">COD-A-THON Certificate</div>
-        <div class="card">Full-Stack Development Certificate</div>
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Credentials</p>
+      <h2>Certifications</h2>
+      <p>Structured learning alongside coursework, from web fundamentals to embedded interfacing.</p>
     </div>
+
+    <div class="cert-list">
+      <div class="cert-row reveal">
+        <div class="cert-index">01</div>
+        <div>
+          <div class="cert-name">Web Development in Hindi</div>
+          <div class="cert-provider">Great Learning</div>
+        </div>
+        <div class="cert-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-index">02</div>
+        <div>
+          <div class="cert-name">Interfacing with Arduino</div>
+          <div class="cert-provider">Coursera</div>
+        </div>
+        <div class="cert-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-index">03</div>
+        <div>
+          <div class="cert-name">Software Engineering Certificate</div>
+          <div class="cert-provider">Saylor Academy</div>
+        </div>
+        <div class="cert-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-index">04</div>
+        <div>
+          <div class="cert-name">HTML, CSS &amp; JavaScript</div>
+          <div class="cert-provider">Coursera</div>
+        </div>
+        <div class="cert-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-index">05</div>
+        <div>
+          <div class="cert-name">COD-A-THON</div>
+          <div class="cert-provider">Competitive Coding Event</div>
+        </div>
+        <div class="cert-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-index">06</div>
+        <div>
+          <div class="cert-name">Full-Stack Development</div>
+          <div class="cert-provider">Certificate Program</div>
+        </div>
+        <div class="cert-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="section">
-    <h2>Projects</h2>
-
-    <div class="projects-grid">
-
-        <div class="project-card">
-            <h3>Online Shopping App</h3>
-            <p>Responsive shopping website with search, filters, and cart.</p>
-            <div class="tag-list">HTML • CSS • JavaScript</div>
-        </div>
-
-        <div class="project-card">
-            <h3>Vehicle Service Platform</h3>
-            <p>Dashboard for vehicle maintenance tracking & bookings.</p>
-            <div class="tag-list">PHP • MySQL</div>
-        </div>
-
-        <div class="project-card">
-            <h3>Fire Alarm System</h3>
-            <p>Arduino + GSM based fire alert system with SMS notifications.</p>
-            <div class="tag-list">Arduino • C</div>
-        </div>
-
-        <div class="project-card">
-            <h3>Cyber Crime Report App</h3>
-            <p>Ionic-based mobile app with real-time location reporting.</p>
-            <div class="tag-list">Ionic • Angular • Firebase</div>
-        </div>
-
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected Work</p>
+      <h2>Projects</h2>
+      <p>A mix of web applications and embedded builds, each solving a specific, practical problem.</p>
     </div>
+
+    <div class="project-grid">
+      <div class="project-card reveal">
+        <div class="project-media media-1"><span>01</span></div>
+        <div class="project-body">
+          <h3>Online <em>Shopping</em> App</h3>
+          <p>A responsive storefront with live search, category filters, and a persistent cart — built to feel fast on any connection.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <a href="https://github.com/HarshRajGH" target="_blank" rel="noopener" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-media media-2"><span>02</span></div>
+        <div class="project-body">
+          <h3>Vehicle <em>Service</em> Platform</h3>
+          <p>A dashboard for tracking vehicle maintenance history and scheduling bookings, backed by a MySQL data layer.</p>
+          <div class="project-tags"><span>PHP</span><span>MySQL</span></div>
+          <a href="https://github.com/HarshRajGH" target="_blank" rel="noopener" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-media media-3"><span>03</span></div>
+        <div class="project-body">
+          <h3>Fire <em>Alarm</em> System</h3>
+          <p>An Arduino and GSM-based fire detection unit that sends an SMS alert the moment smoke is sensed.</p>
+          <div class="project-tags"><span>Arduino</span><span>C</span></div>
+          <a href="https://github.com/HarshRajGH" target="_blank" rel="noopener" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-media media-4"><span>04</span></div>
+        <div class="project-body">
+          <h3>Cybercrime <em>Report</em> App</h3>
+          <p>An Ionic mobile app that lets users file cybercrime reports with real-time location tagging via Firebase.</p>
+          <div class="project-tags"><span>Ionic</span><span>Angular</span><span>Firebase</span></div>
+          <a href="https://github.com/HarshRajGH" target="_blank" rel="noopener" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- EDUCATION -->
-<section id="education" class="section">
-    <h2>Education</h2>
-
-    <div class="edu-grid">
-        <div class="edu-card">
-            <h3>MCA — Lovely Professional University</h3>
-            <p>2025 – 2027 • CGPA: 7.81</p>
-        </div>
-
-        <div class="edu-card">
-            <h3>BCA — Lovely Professional University</h3>
-            <p>2022 – 2025 • CGPA: 7.65</p>
-        </div>
-
-        <div class="edu-card">
-            <h3>Intermediate — Nirsu Narain College</h3>
-            <p>2020 – 2022 • CGPA: 6.8</p>
-        </div>
+<section id="education" class="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Academic Path</p>
+      <h2>Education</h2>
+      <p>Every stage building toward the next — from intermediate science to a master's in computer applications.</p>
     </div>
+
+    <div class="timeline">
+      <div class="timeline-path" aria-hidden="true">
+        <svg viewBox="0 0 2 600" preserveAspectRatio="none">
+          <path d="M1,0 C40,60 -38,140 1,200 C40,260 -38,340 1,400 C40,460 -38,540 1,600" fill="none" stroke="#E6E2DA" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <p class="eyebrow">2025 – 2027</p>
+        <h3>Master of Computer Applications</h3>
+        <p class="school">Lovely Professional University</p>
+        <p class="meta">CGPA: 7.81</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <p class="eyebrow">2022 – 2025</p>
+        <h3>Bachelor of Computer Applications</h3>
+        <p class="school">Lovely Professional University</p>
+        <p class="meta">CGPA: 7.65</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-node"></div>
+        <p class="eyebrow">2020 – 2022</p>
+        <h3>Intermediate</h3>
+        <p class="school">Nirsu Narain College</p>
+        <p class="meta">CGPA: 6.8</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section">
-    <h2>Contact</h2>
+<section id="contact">
+  <div class="contact reveal">
+    <div class="contact-blob" aria-hidden="true"></div>
+    <div class="contact-inner">
+      <p class="eyebrow">Get in Touch</p>
+      <h2>Let's build something <em>thoughtful</em>.</h2>
+      <p class="lead">Open to internship opportunities, collaborations, and conversations about web development or embedded systems.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="mailto:hjswl611@gmail.com" class="btn btn-primary">Say Hello</a>
+        <a href="https://github.com/HarshRajGH" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      </div>
 
-    <div class="contact-grid">
-
-        <div class="contact-card">
-            <h3>Email</h3>
-            <p><a href="mailto:hjswl611@gmail.com">hjswl611@gmail.com</a></p>
+      <div class="contact-details">
+        <div>
+          <div class="label">Email</div>
+          <a href="mailto:hjswl611@gmail.com" class="value">hjswl611@gmail.com</a>
         </div>
-
-        <div class="contact-card">
-            <h3>Phone</h3>
-            <p>+91 7543943628</p>
+        <div>
+          <div class="label">Phone</div>
+          <div class="value">+91 7543943628</div>
         </div>
-
-        <div class="contact-card">
-            <h3>Location</h3>
-            <p>Mahua, Bihar — 844122, India</p>
+        <div>
+          <div class="label">Location</div>
+          <div class="value">Mahua, Bihar — India</div>
         </div>
-
-        <div class="contact-card">
-            <h3>GitHub</h3>
-            <p><a href="https://github.com/HarshRajGH" target="_blank">Visit Profile</a></p>
-        </div>
-
+      </div>
     </div>
+  </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="footer">
-    © <span id="year"></span> Harsh Raj — Built with ❤️
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a href="#home" class="logo">Harsh <em>Raj</em></a>
+      <nav class="footer-links">
+        <a href="https://www.linkedin.com/in/harshr06" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/HarshRajGH" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:hjswl611@gmail.com">Email</a>
+      </nav>
+    </div>
+    <p class="footer-note">© <span id="year"></span> Harsh Raj — designed &amp; built with <em>care</em>.</p>
+  </div>
 </footer>
 
 <script src="assets/js/script.js"></script>
-
 </body>
 </html>

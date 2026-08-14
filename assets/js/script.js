@@ -1,196 +1,129 @@
 /* ============================================================
-   FINAL SCRIPT — Harsh Raj Portfolio
-   Clean, Optimized, No Errors
+   HARSH RAJ — PORTFOLIO
+   Interactions: header state, mobile nav, scroll reveal,
+   active-section highlight, smooth scroll
    ============================================================ */
 
-/* ---------- SHORTCUTS ---------- */
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => document.querySelectorAll(sel);
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
 /* ------------------------------------------------------------
-   YEAR AUTO FILL
+   YEAR
 ------------------------------------------------------------ */
-$("#year").textContent = new Date().getFullYear();
+const yearEl = $("#year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ------------------------------------------------------------
-   THEME TOGGLE (Light / Dark)
+   HEADER — solid on scroll
 ------------------------------------------------------------ */
-const themeBtn = $("#themeToggle");
-let savedTheme = localStorage.getItem("theme") || "dark";
-applyTheme(savedTheme);
+const header = $("#siteHeader");
+function updateHeader() {
+  if (window.scrollY > 40) header.classList.add("scrolled");
+  else header.classList.remove("scrolled");
+}
+updateHeader();
+window.addEventListener("scroll", updateHeader, { passive: true });
 
-function applyTheme(mode) {
-    if (mode === "light") {
-        document.body.classList.add("light");
-        themeBtn.textContent = "☀️";
-    } else {
-        document.body.classList.remove("light");
-        themeBtn.textContent = "🌙";
-    }
+/* ------------------------------------------------------------
+   MOBILE NAV
+------------------------------------------------------------ */
+const navToggle = $("#navToggle");
+const mobileNav = $("#mobileNav");
+
+function closeMobileNav() {
+  navToggle.classList.remove("open");
+  navToggle.setAttribute("aria-expanded", "false");
+  mobileNav.classList.remove("open");
+  document.body.style.overflow = "";
 }
 
-themeBtn.addEventListener("click", () => {
-    savedTheme = savedTheme === "dark" ? "light" : "dark";
-    localStorage.setItem("theme", savedTheme);
-    applyTheme(savedTheme);
+navToggle.addEventListener("click", () => {
+  const isOpen = mobileNav.classList.toggle("open");
+  navToggle.classList.toggle("open", isOpen);
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+  document.body.style.overflow = isOpen ? "hidden" : "";
 });
 
+$$("#mobileNav a").forEach((a) => a.addEventListener("click", closeMobileNav));
+
 /* ------------------------------------------------------------
-   TYPING EFFECT (Hero Title)
+   SCROLL REVEAL (IntersectionObserver)
 ------------------------------------------------------------ */
-(function typingEffect() {
-    const span = document.querySelector("#typingText span");
-    if (!span) return;
+const revealEls = $$(".reveal");
 
-    const full = span.textContent.trim();
-    span.textContent = "";
-    let i = 0;
-
-    function type() {
-        if (i <= full.length) {
-            span.textContent = full.substring(0, i);
-            i++;
-            setTimeout(type, 100);
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
         }
-    }
-
-    setTimeout(type, 400);
-})();
-
-/* ------------------------------------------------------------
-   CV VIEW BUTTON
------------------------------------------------------------- */
-const cvBtn = $("#cvBtn");
-cvBtn.addEventListener("click", () => {
-    window.open("assets/files/Harsh_Raj_CV.pdf", "_blank");
-});
-
-/* ------------------------------------------------------------
-   FLOATING PROFILE IMAGE (Parallax)
------------------------------------------------------------- */
-const profileImg = $("#profileImg");
-
-document.addEventListener("mousemove", (e) => {
-    if (!profileImg) return;
-    const x = (window.innerWidth / 2 - e.clientX) / 30;
-    const y = (window.innerHeight / 2 - e.clientY) / 30;
-    profileImg.style.transform = `translate(${x}px, ${y}px) scale(1.03)`;
-});
-
-document.addEventListener("mouseleave", () => {
-    profileImg.style.transform = "translate(0,0)";
-});
-
-/* ------------------------------------------------------------
-   PARTICLE BACKGROUND (Smooth, Premium)
------------------------------------------------------------- */
-const canvas = document.getElementById("bg");
-const ctx = canvas.getContext("2d");
-
-let W, H;
-let particles = [];
-
-function resizeCanvas() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
-class Particle {
-    constructor() {
-        this.reset();
-    }
-    reset() {
-        this.x = Math.random() * W;
-        this.y = Math.random() * H;
-        this.speed = 0.2 + Math.random() * 0.7;
-        this.size = 1 + Math.random() * 2;
-    }
-    update() {
-        this.y -= this.speed;
-        if (this.y < 0) this.reset();
-    }
-    draw() {
-        ctx.fillStyle = "rgba(120,180,255,0.7)";
-        ctx.fillRect(this.x, this.y, this.size, this.size);
-    }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+  );
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("visible"));
 }
 
-function initParticles() {
-    particles = [];
-    for (let i = 0; i < 140; i++) particles.push(new Particle());
-}
-initParticles();
-
-function animateParticles() {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach((p) => {
-        p.update();
-        p.draw();
-    });
-    requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
 /* ------------------------------------------------------------
-   SCROLL REVEAL ANIMATION
+   ACTIVE NAV LINK ON SCROLL
 ------------------------------------------------------------ */
-const revealEls = document.querySelectorAll(
-    ".section, .skill-card, .project-card, .card, .edu-card, .contact-card"
-);
-
-function revealOnScroll() {
-    const trigger = window.innerHeight * 0.85;
-
-    revealEls.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < trigger) {
-            el.classList.add("visible");
-        }
-    });
-}
-
-window.addEventListener("scroll", revealOnScroll);
-window.addEventListener("load", revealOnScroll);
-
-/* ------------------------------------------------------------
-   NAVBAR ACTIVE SECTION HIGHLIGHT
------------------------------------------------------------- */
-const navLinks = document.querySelectorAll(".nav a");
+const sections = $$("section[id]");
+const navLinks = $$(".nav-links a");
 
 function highlightNav() {
-    let scrollPos = window.scrollY + 140;
+  const scrollPos = window.scrollY + 160;
+  let currentId = null;
 
-    navLinks.forEach((link) => {
-        const section = document.querySelector(link.getAttribute("href"));
-        if (!section) return;
+  sections.forEach((section) => {
+    if (
+      section.offsetTop <= scrollPos &&
+      section.offsetTop + section.offsetHeight > scrollPos
+    ) {
+      currentId = section.id;
+    }
+  });
 
-        if (
-            section.offsetTop <= scrollPos &&
-            section.offsetTop + section.offsetHeight > scrollPos
-        ) {
-            navLinks.forEach((x) => x.classList.remove("active"));
-            link.classList.add("active");
-        }
-    });
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+  });
 }
-
-window.addEventListener("scroll", highlightNav);
+window.addEventListener("scroll", highlightNav, { passive: true });
 window.addEventListener("load", highlightNav);
 
 /* ------------------------------------------------------------
-   SMOOTH SCROLL FOR NAV LINKS
+   SMOOTH SCROLL WITH HEADER OFFSET
 ------------------------------------------------------------ */
-navLinks.forEach((link) => {
-    link.addEventListener("click", (e) => {
-        const target = document.querySelector(link.getAttribute("href"));
-        if (target) {
-            e.preventDefault();
-            window.scrollTo({
-                top: target.offsetTop - 90,
-                behavior: "smooth",
-            });
-        }
-    });
+$$('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const targetId = link.getAttribute("href");
+    if (targetId.length < 2) return;
+    const target = $(targetId);
+    if (!target) return;
+
+    e.preventDefault();
+    const offset = 90;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+  });
 });
+
+/* ------------------------------------------------------------
+   HERO PORTRAIT — gentle parallax on pointer move (desktop only)
+------------------------------------------------------------ */
+const archFrame = $(".arch-frame");
+const hero = $(".hero");
+
+if (archFrame && window.matchMedia("(hover: hover)").matches) {
+  hero.addEventListener("mousemove", (e) => {
+    const x = (window.innerWidth / 2 - e.clientX) / 40;
+    const y = (window.innerHeight / 2 - e.clientY) / 40;
+    archFrame.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  hero.addEventListener("mouseleave", () => {
+    archFrame.style.transform = "translate(0, 0)";
+  });
+}
